@@ -2,10 +2,10 @@
 Raportti
 
 Johdanto
+
 Tarkoituksena oli tutkia lupapiste.fi lähdekoodia ja etsiä ja tutkia testaukseen liittyviä aluieta. Samalla piti perehtyä Lupapiste.fi:n testeihin,dokumenttteihin ja eri työkaluihin mitä on käytetty  testien ajamiseen ja minkälaisessa ympäristössä ja millä eri palvemilla testejä ajettiin. 
 
 Robot Frameework
-
 Robot Framework on geneerinen testausautomaatio ohjelma jota käytetään testien kuten hyväksyntä testien automaattiseen ajamiseen. Se on myös avainsanalähtöinen ja se käyttää taulukkotietojen syntaksia. Robot frameworking kielenä toimii Python kieli joka on monipuolinen ja tulkattava kieli. Sitä pidetään myös helppona oppia sen yksinkertaisen syntaksin ja sen korkean tason tietorakenteiden takia josta syystä se on optimaallinen kieli Robot fraworkille.
 Common_Resource_robot folder.
 Resource folderiin ollaan luotu muuttujia joita voi käyttää myöhemmin eri testauksen kohissa ja muuttujille voidaan antaa myös arvoja. Esimerkiksi lupapisteen resource kansiossa on muutuja ${BROWSER} joka kertooo mitä selainta käytetään kun testejä ajetaan. Lupapisteen tapauksessa testeissä on käytetty Mozilla firefox selainta. Muuttujia kannattaa tehdä koska se helpottaaa ettei myös avainsanojen luonnissa esimerkisi jos on tarkoitus avata selain niin sinun ei tarvitse kuin kirjoittaa muuttujan nimi eikä joka kerta firefox.
@@ -44,11 +44,7 @@ Login fails invalid whatever
 
 Wait Until Element should contain login-message Tunnus on lukittu
 
-
-
-
 Testausympäristö
-
 Lupapiste.fi testaukseen käytettiin Robot Frameworkkia ja Sen Selenium 2 kirjastoa automaattisen selaimen testaukseen.
 Käyttöön otto vaati 8 askelta:
 1.	 Asenna uusin Google chrome tai Firefox.
@@ -66,32 +62,18 @@ Main testit ajettiin komennolla local.sh tai local.bat ja jos yksittäisiä test
 Integraatio testejä saadaan ajettua komennolla local-integration.sh tai local-integration.bat. Integraatio testeille ei ole yksittäis testin ajo komentoa.
 
 Clojure
-
 Lupapiste.fi on myös käyttänyt Clojurea joidenkin ominaisuuksien käytössä. Nämä käytössä olevat ominaisuudet näkyvät ajoaikaisesti admin-käyttöliittymässä. Clojure on funktionaallinen Lisp-murre joka painottaa funktionaallista ohjelmointityyliä.
-Esimerkki Clojuren käytöstä netissä.
- 
-
-
-
 
 
 Clojure testejä
-
 Clojurea on käytetty esimerkiksi käyttäjän tunnistamiseen lupapalvelu.userin nimiavaruudessa.
 Testissä user_test.clj on testattu uuden käyttäjän luomista ja tietojen hakua tietokannasta.
- 
-Testissä katsotaan onko käyttäjä jo olemassa, mikä on käyttäjän rooli ja saako käyttäjän haettua sähköpostilla.
+Testissä esimerkiksi  katsotaan onko käyttäjä jo olemassa, mikä on käyttäjän rooli ja saako käyttäjän haettua sähköpostilla.
 Samalla käyttäjätunnus ja sähköposti tallennetaan tietokantaan.
- 
-Tässä testataan saako käyttäjää haettua tietokannasta id:n,sähköpostin tai salasanan avulla.
+Myös testataan saako käyttäjää haettua tietokannasta id:n,sähköpostin tai salasanan avulla.
 Jos salasanalla hakee niin tietokannasta tarkistetaan erikseen pitääkö salasana paikkansa.
+User_api_test.clj testataan  että vain admin käyttäjä voi päivittää kaikkien käyttäjien dataa ja vain ei admin käyttäjät voivat päivittää vain omia tietojansa kirjautuneenna palveluun.
 
-
-
-
-
- 
-user_api_test.clj testataan voiko että vain admin käyttäjä voi päivittää kaikkien käyttäjien dataa ja vain ei admin käyttäjät voivat päivittää vain omia tietojansa.
 
 Tietokanta
 Lupapiste.fi:n palvelun tiedot on tallennettu MongoDB:n tietokantaan.
@@ -103,6 +85,12 @@ Muutamia ongelmia tietokannan päivityseen löytyy myös. Taulukkoon pystyy päi
 Pätkällä saa päivitettyä vain ensinmäisen alkion vaikka ehto täsmäisi useampaa alkiota.
 Jos haluaa päivittää useita alkioita on määriteltävä erikseen päivitettävien kohtien indeksit.
 Taulukkoon pystyy myös vain kohdistaa kerralla vain push tai pull käskyjä.
+
+
+
+
+
+
 
 
 
