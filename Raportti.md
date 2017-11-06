@@ -6,6 +6,7 @@ Johdanto
 Tarkoituksena oli tutkia lupapiste.fi lähdekoodia ja etsiä ja tutkia testaukseen liittyviä aluieta. Samalla piti perehtyä Lupapiste.fi:n testeihin,dokumenttteihin ja eri työkaluihin mitä on käytetty  testien ajamiseen ja minkälaisessa ympäristössä ja millä eri palvemilla testejä ajettiin. 
 
 Robot Frameework
+
 Robot Framework on geneerinen testausautomaatio ohjelma jota käytetään testien kuten hyväksyntä testien automaattiseen ajamiseen. Se on myös avainsanalähtöinen ja se käyttää taulukkotietojen syntaksia. Robot frameworking kielenä toimii Python kieli joka on monipuolinen ja tulkattava kieli. Sitä pidetään myös helppona oppia sen yksinkertaisen syntaksin ja sen korkean tason tietorakenteiden takia josta syystä se on optimaallinen kieli Robot fraworkille.
 Common_Resource_robot folder.
 Resource folderiin ollaan luotu muuttujia joita voi käyttää myöhemmin eri testauksen kohissa ja muuttujille voidaan antaa myös arvoja. Esimerkiksi lupapisteen resource kansiossa on muutuja ${BROWSER} joka kertooo mitä selainta käytetään kun testejä ajetaan. Lupapisteen tapauksessa testeissä on käytetty Mozilla firefox selainta. Muuttujia kannattaa tehdä koska se helpottaaa ettei myös avainsanojen luonnissa esimerkisi jos on tarkoitus avata selain niin sinun ei tarvitse kuin kirjoittaa muuttujan nimi eikä joka kerta firefox.
@@ -62,10 +63,12 @@ Main testit ajettiin komennolla local.sh tai local.bat ja jos yksittäisiä test
 Integraatio testejä saadaan ajettua komennolla local-integration.sh tai local-integration.bat. Integraatio testeille ei ole yksittäis testin ajo komentoa.
 
 Clojure
+
 Lupapiste.fi on myös käyttänyt Clojurea joidenkin ominaisuuksien käytössä. Nämä käytössä olevat ominaisuudet näkyvät ajoaikaisesti admin-käyttöliittymässä. Clojure on funktionaallinen Lisp-murre joka painottaa funktionaallista ohjelmointityyliä.
 
 
 Clojure testejä
+
 Clojurea on käytetty esimerkiksi käyttäjän tunnistamiseen lupapalvelu.userin nimiavaruudessa.
 Testissä user_test.clj on testattu uuden käyttäjän luomista ja tietojen hakua tietokannasta.
 Testissä esimerkiksi  katsotaan onko käyttäjä jo olemassa, mikä on käyttäjän rooli ja saako käyttäjän haettua sähköpostilla.
@@ -76,6 +79,7 @@ User_api_test.clj testataan  että vain admin käyttäjä voi päivittää kaikk
 
 
 Tietokanta
+
 Lupapiste.fi:n palvelun tiedot on tallennettu MongoDB:n tietokantaan.
 MongoDB on ilmainen ja avoimen lähdekoodin alustatstariippumaton moniportainen asiakirja-pohjainen tietokantaohjelma. Luokiteltu NoSQL-tietokantaohjelmaksi, MongoDB käyttää JSON: n kaltaisia dokumentteja, joilla on kaavioita. 
 Tietokannasta löytyy 21 erillaista kantaa mihin tietoja tallennetaan.
